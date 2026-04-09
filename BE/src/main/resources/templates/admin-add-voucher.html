@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Thêm Voucher</title>
+
+<link rel="stylesheet"
+th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css}"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+:root{
+--primary:#2e7d32;
+--dark:#1b4332;
+--border:#e5e7eb;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI';
+}
+
+body{
+display:flex;
+background:#f4f6f8;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:240px;
+height:100vh;
+background:var(--dark);
+color:white;
+padding:20px;
+position:fixed;
+}
+
+.sidebar h2{
+margin-bottom:30px;
+font-size:26px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar li{
+margin:14px 0;
+}
+
+.sidebar a{
+color:white;
+text-decoration:none;
+display:flex;
+gap:12px;
+align-items:center;
+padding:10px;
+border-radius:6px;
+}
+
+.sidebar a:hover{
+background:rgba(255,255,255,0.15);
+}
+
+/* logout */
+
+.logout{
+margin-top:20px;
+border-top:1px solid rgba(255,255,255,0.2);
+padding-top:15px;
+}
+
+.logout a{
+color:#ffb4b4;
+}
+
+/* MAIN */
+
+.main{
+margin-left:240px;
+width:100%;
+}
+
+/* HEADER */
+
+.admin-header{
+height:70px;
+background:white;
+border-bottom:1px solid var(--border);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 30px;
+}
+
+.admin-header h1{
+font-size:30px;
+}
+
+/* CONTENT */
+
+.content{
+padding:30px;
+width:100%;
+}
+
+/* CARD */
+
+.card{
+background:white;
+border-radius:10px;
+border:1px solid var(--border);
+padding:30px;
+}
+
+/* FORM GRID */
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:25px;
+margin-top:10px;
+}
+
+/* FORM */
+
+.form-group{
+display:flex;
+flex-direction:column;
+gap:6px;
+}
+
+.form-group label{
+font-weight:600;
+font-size:14px;
+}
+
+.form-group input,
+.form-group select{
+padding:10px;
+border:1px solid var(--border);
+border-radius:6px;
+font-size:14px;
+}
+
+/* BUTTON */
+
+.actions{
+margin-top:25px;
+display:flex;
+gap:12px;
+}
+
+.btn{
+padding:10px 20px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:14px;
+}
+
+.btn-save{
+background:var(--primary);
+color:white;
+}
+
+.btn-cancel{
+background:#e5e7eb;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>ADMIN</h2>
+
+<ul>
+    <li><a href="Admin Dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+    <li><a href="admin-add-product.html"><i class="fas fa-box"></i> Quản lý sản phẩm</a></li>
+    <li><a href="admin-orders.html"><i class="fas fa-shopping-cart"></i> Đơn hàng</a></li>
+    <li><a href="admin-add-user.html"><i class="fas fa-users"></i> Khách hàng</a></li>
+    <li><a href="admin-add-voucher.html"><i class="fas fa-ticket"></i> Voucher</a></li>
+    <li><a href="admin-product-discount.html"><i class="fas fa-tags"></i> Giảm giá sản phẩm</a></li>
+    <li><a href="admin-statistics.html"><i class="fas fa-chart-bar"></i> Thống kê</a></li>
+</ul>
+
+<div class="logout">
+<a th:href="@{/logout}">
+<i class="fas fa-right-from-bracket"></i>
+Đăng xuất
+</a>
+</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="admin-header">
+<h1>Thêm Voucher</h1>
+</div>
+
+<div class="content">
+
+<div class="card">
+
+<form th:action="@{/admin/vouchers/save}" method="post">
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Mã voucher</label>
+<input type="text" name="code" placeholder="VD: SALE10">
+</div>
+
+<div class="form-group">
+<label>Phần trăm giảm (%)</label>
+<input type="number" name="discountPercent" placeholder="VD: 10">
+</div>
+
+<div class="form-group">
+<label>Giảm tối đa</label>
+<input type="number" name="maxDiscount" placeholder="VD: 100,000">
+</div>
+
+<div class="form-group">
+<label>Đơn tối thiểu</label>
+<input type="number" name="minOrderValue" placeholder="VD: 300,000">
+</div>
+
+<div class="form-group">
+<label>Số lượng</label>
+<input type="number" name="quantity" placeholder="VD: 50">
+</div>
+
+<div class="form-group">
+    <label>Trạng thái</label>
+    <select name="status">
+        <option value="ACTIVE">Đang diễn ra</option>
+        <option value="INACTIVE">Dừng</option>
+    </select>
+</div>
+
+<div class="form-group">
+<label>Ngày bắt đầu</label>
+<input type="date" name="startDate">
+</div>
+
+<div class="form-group">
+<label>Ngày kết thúc</label>
+<input type="date" name="endDate">
+</div>
+
+</div>
+
+<div class="actions">
+
+<button class="btn btn-save">
+<i class="fas fa-save"></i> Lưu Voucher
+</button>
+
+<a th:href="@{/admin/vouchers}">
+<button type="button" class="btn btn-cancel">
+Huỷ
+</button>
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

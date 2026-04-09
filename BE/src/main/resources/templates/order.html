@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đơn hàng của tôi</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* ===== BIẾN MÀU ===== */
+
+:root{
+--primary-green:#2e7d32;
+--dark-green:#1b4332;
+--light-green:#4caf50;
+--border:#e5e7eb;
+--text-gray:#6b7280;
+--footer-dark:#0f2f1f;
+--footer-green:#1e5f2c;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',Tahoma;
+}
+
+body{
+background:#f9fafb;
+color:#333;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:0 20px;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+height:80px;
+background:white;
+border-bottom:1px solid var(--border);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+font-size:24px;
+font-weight:bold;
+color:var(--dark-green);
+}
+
+.logo-circle{
+width:50px;
+height:50px;
+background:var(--dark-green);
+border-radius:50%;
+}
+
+.search-box{
+flex:1;
+margin:0 40px;
+position:relative;
+}
+
+.search-box input{
+width:100%;
+padding:12px 40px;
+border-radius:30px;
+border:1px solid var(--border);
+}
+
+.search-box i{
+position:absolute;
+left:15px;
+top:50%;
+transform:translateY(-50%);
+color:gray;
+}
+
+.contact-info{
+display:flex;
+flex-direction:column;
+font-size:14px;
+color:#555;
+margin-right:25px;
+}
+
+.contact-info .row{
+display:flex;
+align-items:center;
+gap:6px;
+}
+
+.header-actions{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+
+
+.cart-icon{
+font-size:20px;
+color:var(--dark-green);
+cursor:pointer;
+}
+
+.btn-buy{
+display:inline-block;
+background:var(--dark-green);
+color:white;
+padding:12px 30px;
+border-radius:6px;
+font-weight:bold;
+font-size:15px;
+}
+
+
+/* ================= BANNER ================= */
+
+.banner{
+background-color:var(--light-green);
+padding:60px 0;
+color:var(--dark-green);
+}
+
+.banner-content h1{
+font-size:36px;
+font-weight:700;
+margin-bottom:12px;
+}
+
+.banner-content p{
+font-size:16px;
+margin-bottom:25px;
+color:#ffffff;
+}
+
+.btn-buy{
+display:inline-block;
+background-color:var(--dark-green);
+color:white;
+padding:12px 30px;
+border-radius:6px;
+font-weight:bold;
+font-size:15px;
+}
+
+/* ================= ORDER ================= */
+
+.order-card{
+background:white;
+margin-top:40px;
+border:1px solid var(--border);
+border-radius:10px;
+padding:25px;
+}
+
+.order-header{
+display:flex;
+justify-content:space-between;
+border-bottom:1px solid var(--border);
+padding-bottom:10px;
+margin-bottom:20px;
+}
+
+.status{
+color:var(--primary-green);
+font-weight:bold;
+}
+
+.status-badge{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+    color:white;
+}
+
+/* từng trạng thái */
+.status-pending{
+    background:#f59e0b; /* vàng */
+}
+
+.status-shipping{
+    background:#3b82f6; /* xanh dương */
+}
+
+.status-done{
+    background:#22c55e; /* xanh lá */
+}
+
+.status-cancel{
+    background:#ef4444; /* đỏ */
+}
+
+
+/* TABLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:14px;
+border-bottom:1px solid var(--border);
+text-align:center;
+}
+
+.product{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.product img{
+width:60px;
+height:60px;
+border-radius:6px;
+object-fit:cover;
+}
+
+/* SUMMARY */
+
+.summary{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+}
+
+.address{
+background:#f7f7f7;
+padding:15px;
+border-radius:8px;
+width:48%;
+}
+
+.total{
+    background:#f7f7f7;
+    padding:15px;
+    border-radius:8px;
+    width:48%;
+
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    align-items:flex-end; /* căn phải đẹp */
+}
+
+.total h2{
+color:#ef4444;
+margin-top:5px;
+}
+
+.btn{
+background:var(--dark-green);
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.btn-detail{
+    background:#1b4332;
+    color:white;
+    padding:10px 20px;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:500;
+    display:inline-block;
+    white-space:nowrap; /* chống xuống dòng */
+}
+
+/* ================= FOOTER ================= */
+
+.footer-top{
+background:#1e5f2c;
+color:#fff;
+padding:10px 0;
+font-size:14px;
+}
+
+.main-footer{
+background:#4CAF50;
+color:#fff;
+padding:60px 0 20px;
+font-size:14px;
+}
+
+/* ===== MENU 3 GẠCH ===== */
+
+.menu-toggle{
+    position:relative;
+    font-size:22px;
+    cursor:pointer;
+    color:var(--dark-green);
+}
+
+/* Dropdown */
+
+.menu-dropdown{
+    position:absolute;
+    top:45px;
+    right:0;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:8px;
+    width:180px;
+    display:none;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    overflow:hidden;
+    z-index:100;
+}
+
+.menu-dropdown a{
+    display:block;
+    padding:10px 15px;
+    text-decoration:none;
+    color:#333;
+    font-size:14px;
+}
+
+.menu-dropdown a:hover{
+    background:#f3f4f6;
+}
+
+/* Hover hiện menu */
+
+.menu-toggle:hover .menu-dropdown{
+    display:block;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header container">
+
+<div class="logo">
+<div class="logo-circle"></div>
+NEXTGEN GUPPIES
+</div>
+
+<div class="search-box">
+<i class="fas fa-search"></i>
+<input type="text" placeholder="Tìm kiếm sản phẩm, danh mục...">
+</div>
+
+<div class="contact-info">
+<div class="row">
+<i class="fas fa-phone"></i>
+<span>sdt hotline</span>
+</div>
+<div class="row">
+<i class="fas fa-map-marker-alt"></i>
+<span>Địa chỉ</span>
+</div>
+</div>
+
+<div class="header-actions">
+<div class="cart-icon"><i class="fas fa-shopping-cart"></i></div>
+<!-- MENU 3 GẠCH -->
+    <div class="menu-toggle">
+
+        <i class="fas fa-bars"></i>
+
+        <div class="menu-dropdown">
+            <a href="#">Trang cá nhân</a>
+            
+            <a href="/logout">Đăng xuất</a>
+        </div>
+
+    </div>
+</div>
+
+</header>
+
+<!-- BANNER -->
+
+<section class="banner">
+
+<div class="container banner-content"
+style="display:flex;justify-content:space-between;align-items:center;gap:40px;">
+
+<div class="banner-text">
+<h1>Thiết bị Cá cảnh cao cấp</h1>
+<p>Nâng tầm hồ cá của bạn với sản phẩm chất lượng chuẩn Aquascape</p>
+<a th:href="@{/products}" class="btn-buy">Mua ngay</a>
+</div>
+
+
+<div class="sale-products" style="display:flex;gap:20px;">
+
+<div class="sale-card"
+style="background:white;border-radius:8px;padding:10px;width:120px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+
+<img th:src="@{/images/May-loc-AtmanRF.jpg}" src="https://via.placeholder.com/120"
+style="width:100%;height:80px;object-fit:cover;border-radius:6px;">
+
+<div></div>
+<div style="color:#ef4444;font-weight:bold;font-size:14px;"></div>
+<div style="font-size:12px;text-decoration:line-through;color:gray;"></div>
+
+</div>
+
+<div class="sale-card"
+style="background:white;border-radius:8px;padding:10px;width:120px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+
+<img th:src="@{/images/Loc-thung-Cherlam-700L.jpg}" src="https://via.placeholder.com/120"
+style="width:100%;height:80px;object-fit:cover;border-radius:6px;">
+
+<div></div>
+<div style="color:#ef4444;font-weight:bold;font-size:14px;"></div>
+<div style="font-size:12px;text-decoration:line-through;color:gray;"></div>
+
+</div>
+
+<div class="sale-card"
+style="background:white;border-radius:8px;padding:10px;width:120px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+
+<img th:src="@{/images/Loc-thung-Netlea-NO1-NO2-tic-hop-bom.jpg}" src="https://via.placeholder.com/120"
+style="width:100%;height:80px;object-fit:cover;border-radius:6px;">
+
+<div></div>
+<div style="color:#ef4444;font-weight:bold;font-size:14px;"></div>
+<div style="font-size:12px;text-decoration:line-through;color:gray;"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ORDER LIST -->
+
+<main class="container">
+
+<div class="order-card" th:if="${order != null}">
+
+    <!-- HEADER -->
+    <div class="order-header" style="align-items:center;gap:20px;flex-wrap:wrap;">
+
+
+        <!-- THANH TRẠNG THÁI -->
+        <div style="flex:1; padding:0 20px;">
+
+    <!-- TEXT -->
+    <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:500;margin-bottom:8px;">
+        <span>Đang xử lý</span>
+        <span>Đang giao</span>
+        <span>Đã giao</span>
+        <span>Đã hủy</span>
+    </div>
+
+    <!-- BAR -->
+    <div style="height:8px;background:#e5e7eb;border-radius:20px;overflow:hidden;">
+
+        <div 
+            style="height:100%;background:linear-gradient(90deg,#4caf50,#2e7d32);border-radius:20px;transition:0.3s;"
+            th:style="'width:' + (
+                ${order.status == 'PENDING'} ? '25%' :
+                (${order.status == 'SHIPPING'} ? '50%' :
+                (${order.status == 'COMPLETED'} ? '100%' :
+                (${order.status == 'CANCELLED'} ? '100%' : '0%')))
+            )">
+        </div>
+
+    </div>
+
+</div>
+        <!-- BADGE TRẠNG THÁI -->
+        <div>
+            <span class="status-badge"
+                  th:text="${order?.status}"
+                  th:classappend="
+                    ${order.status == 'PENDING'} ? ' status-pending' :
+                    (${order.status == 'SHIPPING'} ? ' status-shipping' :
+                    (${order.status == 'COMPLETED'} ? ' status-done' :
+                    (${order.status == 'CANCELLED'} ? ' status-cancel' : '')))
+                  ">
+            </span>
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <table>
+
+        <tr>
+            <th>Sản phẩm</th>
+            <th>Đơn giá</th>
+            <th>Số lượng</th>
+            <th>Tổng</th>
+        </tr>
+
+        <tr th:each="item : ${order?.items}">
+
+            <td class="product">
+                <img th:src="@{${item.image}}" src="https://via.placeholder.com/60">
+                <span th:text="${item.name}"></span>
+            </td>
+
+            <td th:text="${item.price}"></td>
+            <td th:text="${item.quantity}"></td>
+            <td th:text="${item.total}"></td>
+
+        </tr>
+
+    </table>
+
+    <!-- SUMMARY -->
+    <div class="summary">
+
+        <!-- ADDRESS -->
+        <div class="address">
+
+            <p>
+            <b>Mã đơn:</b> <span th:text="${order?.id}"></span> <br>
+            <b>Ngày đặt:</b> <span th:text="${order?.date}"></span> <br>
+                <b>SĐT:</b> <span th:text="${order?.phone}"></span><br>
+                <b>Địa chỉ:</b> <span th:text="${order?.address}"></span>
+            </p>
+
+        </div>
+
+        <!-- TOTAL -->
+        <div class="total">
+
+            <p>Tạm tính: <span th:text="${order?.subtotal}"></span></p>
+            <p>Phí ship: <span th:text="${order?.ship}"></span></p>
+
+            <h2>Tổng tiền: <span th:text="${order?.total}"></span></h2>
+
+            <a th:href="@{/order/{id}(id=${order?.id})}" href="#" class="btn">
+                Xem chi tiết
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</main>
+<!-- FOOTER -->
+
+<div class="footer-top">
+<div class="container">
+© 2026 NEXTGEN GUPPIES - Thiết bị cá cảnh cao cấp
+</div>
+</div>
+
+
+<footer class="main-footer">
+
+<div class="container">
+
+<div class="footer-row"
+style="display:flex;justify-content:space-between;align-items:flex-start;gap:40px;">
+
+
+<div class="footer-banner"
+style="flex:1;background:#4CAF50;color:#fff;padding:30px;border-radius:8px;text-align:center;">
+
+<span th:text="${footerBannerText}">
+🔥 Khuyến mãi lớn - Giảm giá đến 50% cho tất cả sản phẩm tuần này!
+</span>
+
+</div>
+
+
+<div class="footer-ads"
+style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+
+<div class="ad-card"
+style="background:#fff;color:#333;padding:20px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.1);text-align:center;">
+<h4>Quảng cáo 1</h4>
+<p>Sản phẩm mới ra mắt</p>
+</div>
+
+<div class="ad-card"
+style="background:#fff;color:#333;padding:20px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.1);text-align:center;">
+<h4>Quảng cáo 2</h4>
+<p>Giảm giá đặc biệt</p>
+</div>
+
+<div class="ad-card"
+style="background:#fff;color:#333;padding:20px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.1);text-align:center;">
+<h4>Quảng cáo 3</h4>
+<p>Combo hồ cá cao cấp</p>
+</div>
+
+<div class="ad-card"
+style="background:#fff;color:#333;padding:20px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.1);text-align:center;">
+<h4>Quảng cáo 4</h4>
+<p>Phụ kiện thủy sinh</p>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="footer-bottom"
+style="margin-top:30px;border-top:1px solid rgba(255,255,255,0.2);padding-top:20px;display:flex;justify-content:space-between;color:#fff;">
+
+<div>© 2026 NEXTGEN GUPPIES. All Rights Reserved.</div>
+<div>Thiết kế bởi Nhóm 10</div>
+
+</div>
+
+</div>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Trang cá nhân</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* ===== GIỮ NGUYÊN CSS ===== */
+:root{
+--primary-green:#2e7d32;
+--dark-green:#1b4332;
+--light-green:#4caf50;
+--border:#e5e7eb;
+--text-gray:#6b7280;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',Tahoma;
+}
+
+body{
+background:#f9fafb;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:0 20px;
+}
+
+/* HEADER */
+.header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+height:80px;
+background:white;
+border-bottom:1px solid var(--border);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+font-size:24px;
+font-weight:bold;
+color:var(--dark-green);
+}
+
+.logo-circle{
+width:50px;
+height:50px;
+background:var(--dark-green);
+border-radius:50%;
+}
+
+.search-box{
+flex:1;
+margin:0 40px;
+position:relative;
+}
+
+.search-box input{
+width:100%;
+padding:12px 40px;
+border-radius:30px;
+border:1px solid var(--border);
+}
+
+.search-box i{
+position:absolute;
+left:15px;
+top:50%;
+transform:translateY(-50%);
+color:gray;
+}
+
+.contact-info{
+display:flex;
+flex-direction:column;
+font-size:14px;
+color:#555;
+margin-right:25px;
+}
+
+.contact-info .row{
+display:flex;
+align-items:center;
+gap:6px;
+}
+
+.header-actions{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+
+
+.cart-icon{
+font-size:20px;
+color:var(--dark-green);
+cursor:pointer;
+}
+
+.btn-buy{
+display:inline-block;
+background:var(--dark-green);
+color:white;
+padding:12px 30px;
+border-radius:6px;
+font-weight:bold;
+font-size:15px;
+}
+
+
+/* ICON 3 GẠCH */
+
+.menu-toggle{
+position:relative;
+font-size:16px;
+cursor:pointer;
+color:var(--dark-green);
+}
+
+/* DROPDOWN */
+
+.menu-dropdown{
+position:absolute;
+top:40px;
+right:0;
+background:white;
+border:1px solid var(--border);
+border-radius:8px;
+width:180px;
+display:none;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+overflow:hidden;
+z-index:100;
+}
+
+.menu-dropdown a{
+display:block;
+padding:10px;
+text-decoration:none;
+color:#333;
+}
+
+.menu-dropdown a:hover{
+background:#f3f4f6;
+}
+
+/* hover hiện menu */
+
+.menu-toggle:hover .menu-dropdown{
+display:block;
+}
+
+
+/* ===== HERO BANNER ===== */
+
+.hero-banner{
+    background: var(--light-green);
+    padding: 60px 0;
+}
+
+.hero-content{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+/* LEFT */
+.hero-left{
+    flex: 1;
+    color: #0f3d2e;
+}
+
+.hero-left h1{
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero-left p{
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #e8f5e9;
+}
+
+/* RIGHT */
+.hero-right{
+    display: flex;
+    gap: 20px;
+}
+
+/* CARD */
+.hero-card{
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    width: 120px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.hero-card img{
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.hero-card p{
+    font-size: 14px;
+}
+
+/* PROFILE */
+.profile-container{
+display:flex;
+gap:30px;
+padding:40px 0;
+}
+
+.profile-sidebar{
+width:260px;
+background:#fff;
+padding:20px;
+border-radius:12px;
+border:1px solid var(--border);
+}
+
+.user-box{
+text-align:center;
+margin-bottom:20px;
+}
+
+.user-box img{
+width:80px;
+height:80px;
+border-radius:50%;
+object-fit:cover;
+}
+
+.user-box h4{
+margin-top:10px;
+}
+
+.user-info{
+font-size:13px;
+color:gray;
+}
+
+.menu{
+list-style:none;
+margin-top:20px;
+}
+
+.menu li{
+padding:10px;
+cursor:pointer;
+border-radius:6px;
+}
+
+.menu li:hover{
+background:#f3f4f6;
+}
+
+.menu .active{
+color:#ee4d2d;
+font-weight:bold;
+}
+
+.profile-content{
+flex:1;
+background:#fff;
+padding:30px;
+border-radius:12px;
+border:1px solid var(--border);
+}
+
+.profile-content h2{
+margin-bottom:5px;
+}
+
+.sub{
+color:gray;
+margin-bottom:20px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:180px 1fr;
+gap:15px 20px;
+align-items:center;
+}
+
+.form-grid input,
+.form-grid select{
+padding:10px;
+border:1px solid #ddd;
+border-radius:6px;
+}
+
+.radio-group{
+display:flex;
+gap:20px;
+}
+
+.dob{
+display:flex;
+gap:10px;
+}
+
+.avatar-upload{
+text-align:center;
+}
+
+.avatar-upload img{
+width:100px;
+height:100px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:10px;
+}
+
+.btn{
+padding:12px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.btn-save{
+background:#ee4d2d;
+color:white;
+margin-top:20px;
+}
+
+.btn-password{
+background:#2563eb;
+color:white;
+margin-top:10px;
+}
+
+@media(max-width:768px){
+.profile-container{
+flex-direction:column;
+}
+.form-grid{
+grid-template-columns:1fr;
+}
+}
+
+/* FOOTER */
+
+.footer-top{
+background:#1e5f2c;
+color:#fff;
+padding:10px 0;
+font-size:14px;
+}
+
+.main-footer{
+background:#4CAF50;
+color:#fff;
+padding:60px 0 20px;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header container">
+
+<div class="logo">
+<div class="logo-circle"></div>
+NEXTGEN GUPPIES
+</div>
+
+<div class="search-box">
+<i class="fas fa-search"></i>
+<input type="text" placeholder="Tìm kiếm sản phẩm, danh mục...">
+</div>
+
+<div class="contact-info">
+<div class="row">
+<i class="fas fa-phone"></i>
+<span>sdt hotline</span>
+</div>
+<div class="row">
+<i class="fas fa-map-marker-alt"></i>
+<span>Địa chỉ</span>
+</div>
+</div>
+
+<div class="header-actions">
+<div class="cart-icon"><i class="fas fa-shopping-cart"></i></div>
+<div class="menu-toggle">
+
+        <i class="fas fa-bars"></i>
+
+        <div class="menu-dropdown">
+            <a href="#">Trang cá nhân</a>
+          
+            <a href="/logout">Đăng xuất</a>
+        </div>
+
+    </div>
+</div>
+
+</header>
+
+<!-- HERO BANNER -->
+<div class="hero-banner">
+    <div class="container hero-content">
+
+        <!-- LEFT -->
+        <div class="hero-left">
+            <h1>Thiết bị Cá cảnh cao cấp</h1>
+            <p>Nâng tầm hồ cá của bạn với sản phẩm chất lượng chuẩn Aquascape</p>
+           <a th:href="@{/products}" class="btn-buy">Mua ngay</a>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="hero-right">
+
+            <div class="hero-card">
+                <img th:src="@{/images/led.png}" >
+                <p></p>
+            </div>
+
+            <div class="hero-card">
+                <img th:src="@{/images/ca-hong-ket.png}">
+                <p></p>
+            </div>
+
+            <div class="hero-card">
+                <img th:src="@{/images/cam-thai.png}" >
+                <p></p>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- PROFILE -->
+<div class="container profile-container">
+
+<!-- SIDEBAR -->
+<div class="profile-sidebar">
+
+<div class="user-box">
+<img th:src="@{/images/avatar-user.jpg}"src="https://via.placeholder.com/100">
+<h4 th:text="${user.name}"></h4>
+<div class="user-info">
+<p th:text="${user.address}"></p>
+<p th:text="${user.phone}"></p>
+</div>
+</div>
+
+<ul class="menu">
+<li class="active">Thông tin cá nhân</li>
+<li>Thông báo</li>
+<li>Ngân hàng</li>
+<li>Đơn mua</li>
+<li>Kho voucher</li>
+</ul>
+
+</div>
+
+<!-- CONTENT -->
+<div class="profile-content">
+
+<h2>Hồ sơ của tôi</h2>
+<p class="sub">Quản lý thông tin cá nhân</p>
+
+<form th:action="@{/profile/update}" method="post" enctype="multipart/form-data">
+
+<div class="form-grid">
+
+<label>Tên đăng nhập</label>
+<input type="text" name="username" th:value="${user.username}">
+
+<label>Email</label>
+<input type="email" name="email" th:value="${user.email}">
+
+
+<label>Số điện thoại</label>
+<input type="text" name="phone" th:value="${user.phone}">
+
+
+<label>Địa chỉ</label>
+
+<input type="text" name="address" th:value="${user.address}">
+
+
+<label>Ngân hàng</label>
+<select name="bank">
+    <option value="">-- Chọn ngân hàng --</option>
+    <option value="VCB" th:selected="${user.bank == 'VCB'}">Vietcombank</option>
+    <option value="TCB" th:selected="${user.bank == 'TCB'}">Techcombank</option>
+    <option value="ACB" th:selected="${user.bank == 'ACB'}">ACB</option>
+    <option value="MB" th:selected="${user.bank == 'MB'}">MB Bank</option>
+    <option value="BIDV" th:selected="${user.bank == 'BIDV'}">BIDV</option>
+    <option value="VPB" th:selected="${user.bank == 'VPB'}">VPBank</option>
+</select>
+
+<label>Số tài khoản</label>
+<input type="text" name="bankNumber" th:value="${user.bankNumber}" placeholder="Nhập số tài khoản">
+
+<label>Tên chủ tài khoản</label>
+<input type="text" name="bankOwner" th:value="${user.bankOwner}" placeholder="Nhập tên chủ tài khoản">
+
+<label>Giới tính</label>
+<div class="radio-group">
+<label><input type="radio" name="gender" value="male" th:checked="${user.gender == 'male'}"> Nam</label>
+<label><input type="radio" name="gender" value="female" th:checked="${user.gender == 'female'}"> Nữ</label>
+</div>
+
+<label>Ngày sinh</label>
+<div class="dob">
+<select name="day">
+    <option value="">Ngày</option>
+    <option th:each="d : ${#numbers.sequence(1,31)}"
+            th:value="${d}"
+            th:text="${d}"
+            th:selected="${d == user.day}">
+    </option>
+</select>
+<select name="month">
+    <option value="">Tháng</option>
+    <option th:each="m : ${#numbers.sequence(1,12)}"
+            th:value="${m}"
+            th:text="${m}"
+            th:selected="${m == user.month}">
+    </option>
+</select>
+<select name="year">
+    <option value="">Năm</option>
+    <option th:each="y : ${#numbers.sequence(1970,2025)}"
+            th:value="${y}"
+            th:text="${y}"
+            th:selected="${y == user.year}">
+    </option>
+</select>
+</div>
+
+<label>Ảnh đại diện</label>
+<div class="avatar-upload">
+<img th:src="@{/images/avatar-user.png}" > src="https://via.placeholder.com/100">
+<input type="file" name="avatar">
+</div>
+
+</div>
+
+<button type="submit" class="btn btn-save">Lưu thay đổi</button>
+
+</form>
+
+<button class="btn btn-password"
+th:onclick="|window.location.href='@{/change-password}'|">
+Đổi mật khẩu
+</button>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer-top">
+<div class="container">
+© 2026 NEXTGEN GUPPIES - Thiết bị cá cảnh cao cấp
+</div>
+</div>
+
+
+<footer class="main-footer">
+
+<div class="container">
+
+<div class="footer-row"
+style="display:flex;justify-content:space-between;align-items:flex-start;gap:40px;">
+
+
+<div class="footer-banner"
+style="flex:1;background:#4CAF50;color:#fff;padding:30px;border-radius:8px;text-align:center;">
+
+<span th:text="${footerBannerText}">
+🔥 Khuyến mãi lớn - Giảm giá đến 50% cho tất cả sản phẩm tuần này!
+</span>
+
+</div>
+
+
+<div class="footer-ads"
+style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+
+<div class="ad-card"
+style="background:#fff;color:#333;padding:20px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.1);text-align:center;">
+<h4>Quảng cáo 1</h4>
+<p>Sản phẩm mới ra mắt</p>
+</div>
+
+<div class="ad-card"
+style="background:#fff;color:#333;padding:20px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.1);text-align:center;">
+<h4>Quảng cáo 2</h4>
+<p>Giảm giá đặc biệt</p>
+</div>
+
+<div class="ad-card"
+style="background:#fff;color:#333;padding:20px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.1);text-align:center;">
+<h4>Quảng cáo 3</h4>
+<p>Combo hồ cá cao cấp</p>
+</div>
+
+<div class="ad-card"
+style="background:#fff;color:#333;padding:20px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.1);text-align:center;">
+<h4>Quảng cáo 4</h4>
+<p>Phụ kiện thủy sinh</p>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="footer-bottom"
+style="margin-top:30px;border-top:1px solid rgba(255,255,255,0.2);padding-top:20px;display:flex;justify-content:space-between;color:#fff;">
+
+<div>© 2026 NEXTGEN GUPPIES. All Rights Reserved.</div>
+<div>Thiết kế bởi Nhóm 10</div>
+
+</div>
+
+</div>
+
+</footer>
+
+</body>
+</html>

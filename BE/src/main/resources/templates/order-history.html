@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lịch sử mua hàng - NEXTGEN GUPPIES</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* ===== GIỮ NGUYÊN CSS INDEX ===== */
+
+:root{
+--primary-green:#2e7d32;
+--dark-green:#1b4332;
+--light-green:#a8d5a2;
+--footer-bg:#122e1c;
+--text-dark:#333;
+--text-gray:#6b7280;
+--border-color:#e5e7eb;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',Tahoma;
+}
+
+body{
+background:white;
+color:var(--text-dark);
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:0 20px;
+}
+
+a{
+text-decoration:none;
+}
+
+/* HEADER */
+
+.header-wrapper{
+border-bottom:1px solid var(--border-color);
+background:white;
+}
+
+.header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+height:80px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:15px;
+font-size:24px;
+font-weight:bold;
+color:var(--dark-green);
+}
+
+.logo-circle{
+width:45px;
+height:45px;
+background:var(--dark-green);
+border-radius:50%;
+}
+
+.search-box{
+flex:1;
+max-width:450px;
+position:relative;
+margin:0 20px;
+}
+
+.search-box input{
+width:100%;
+padding:12px 20px 12px 40px;
+border:1px solid var(--border-color);
+border-radius:25px;
+background:#f9fafb;
+}
+
+.search-box i{
+position:absolute;
+left:15px;
+top:50%;
+transform:translateY(-50%);
+color:var(--text-gray);
+}
+
+.contact-info{
+display:flex;
+flex-direction:column;
+font-size:13px;
+color:var(--text-gray);
+margin-right:20px;
+}
+
+.contact-info .row{
+display:flex;
+align-items:center;
+gap:8px;
+margin-bottom:4px;
+}
+
+.header-actions{
+display:flex;
+align-items:center;
+gap:25px;
+}
+
+.cart-icon{
+font-size:20px;
+color:var(--dark-green);
+}
+
+.btn-login{
+background:var(--dark-green);
+color:white;
+padding:10px 24px;
+border-radius:6px;
+font-weight:600;
+}
+.btn-buy{
+display:inline-block;
+background:var(--dark-green);
+color:white;
+padding:12px 30px;
+border-radius:6px;
+font-weight:bold;
+font-size:15px;
+}
+.btn-buy{
+display:inline-block;
+background:var(--dark-green);
+color:white;
+padding:12px 30px;
+border-radius:6px;
+font-weight:bold;
+font-size:15px;
+}
+/* BANNER */
+
+.banner{
+background:var(--light-green);
+padding:60px 0;
+color:var(--dark-green);
+}
+
+.banner-content h1{
+font-size:36px;
+margin-bottom:10px;
+}
+
+/* MAIN */
+
+.main-content{
+padding:40px 0;
+display:flex;
+gap:30px;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:260px;
+border:1px solid var(--border-color);
+border-radius:12px;
+padding:20px;
+height:fit-content;
+}
+
+.sidebar-title{
+font-weight:bold;
+margin-bottom:20px;
+color:var(--dark-green);
+}
+
+.category-list{
+list-style:none;
+}
+
+.category-list li{
+margin-bottom:15px;
+}
+
+.category-list a{
+display:flex;
+gap:10px;
+color:var(--text-gray);
+}
+
+.category-list a:hover{
+color:var(--dark-green);
+}
+
+/* ORDER HISTORY */
+
+.order-area{
+flex:1;
+background:white;
+border:1px solid var(--border-color);
+border-radius:12px;
+padding:25px;
+}
+
+.order-title{
+font-size:20px;
+font-weight:bold;
+margin-bottom:20px;
+color:var(--dark-green);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:12px;
+text-align:left;
+border-bottom:1px solid var(--border-color);
+font-size:14px;
+}
+
+th{
+background:#f9fafb;
+}
+
+.status{
+padding:5px 10px;
+border-radius:20px;
+font-size:12px;
+color:white;
+}
+
+.success{
+background:#2e7d32;
+}
+
+.processing{
+background:#f59e0b;
+}
+
+.cancel{
+background:#ef4444;
+}
+
+.btn-view{
+background:var(--dark-green);
+color:white;
+padding:6px 12px;
+border-radius:5px;
+font-size:13px;
+}
+
+/* FOOTER */
+
+.sub-footer{
+background:#1c5228;
+color:white;
+padding:15px 0;
+font-size:13px;
+}
+
+.sub-footer .container{
+display:flex;
+justify-content:space-between;
+}
+
+.main-footer{
+background:var(--footer-bg);
+color:#9ca3af;
+padding:60px 0 20px;
+}
+
+.footer-row{
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr;
+gap:40px;
+margin-bottom:40px;
+}
+
+.footer-brand{
+font-size:24px;
+color:white;
+margin-bottom:15px;
+}
+
+.footer-title{
+color:white;
+margin-bottom:15px;
+}
+
+.footer-links{
+list-style:none;
+}
+
+.footer-links li{
+margin-bottom:10px;
+}
+
+.footer-links a{
+color:#9ca3af;
+}
+
+.footer-bottom{
+border-top:1px solid rgba(255,255,255,0.1);
+padding-top:20px;
+display:flex;
+justify-content:space-between;
+font-size:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header-wrapper">
+<div class="container header">
+
+<a href="#" class="logo">
+<div class="logo-circle"></div>
+NEXTGEN GUPPIES
+</a>
+
+<div class="search-box">
+<i class="fas fa-search"></i>
+<input type="text" placeholder="Tìm kiếm sản phẩm...">
+</div>
+
+<div class="contact-info">
+<div class="row"><i class="fas fa-phone"></i> sdt hotline</div>
+<div class="row"><i class="fas fa-map-marker-alt"></i> Địa chỉ</div>
+</div>
+
+<div class="header-actions">
+<i class="fas fa-shopping-cart cart-icon"></i>
+<a href="#" class="btn-login">Đăng nhập</a>
+</div>
+
+</div>
+</header>
+
+
+<section class="banner">
+
+<div class="container banner-content" style="display:flex;justify-content:space-between;align-items:center;gap:40px;">
+
+<div class="banner-text">
+<h1>Thiết bị Cá cảnh cao cấp</h1>
+<p>Nâng tầm hồ cá của bạn với sản phẩm chất lượng chuẩn Aquascape</p>
+<a href="#" class="btn-buy">Mua ngay</a>
+</div>
+
+<div class="sale-products" style="display:flex;gap:20px;">
+
+<div class="sale-card" style="background:white;border-radius:8px;padding:10px;width:120px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+<img src="https://via.placeholder.com/120" style="width:100%;height:80px;object-fit:cover;border-radius:6px;">
+<div>Đèn LED</div>
+<div style="color:#ef4444;font-weight:bold;font-size:14px;">299.000đ</div>
+<div style="font-size:12px;text-decoration:line-through;color:gray;">450.000đ</div>
+</div>
+
+<div class="sale-card" style="background:white;border-radius:8px;padding:10px;width:120px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+<img src="https://via.placeholder.com/120" style="width:100%;height:80px;object-fit:cover;border-radius:6px;">
+<div>Máy lọc</div>
+<div style="color:#ef4444;font-weight:bold;font-size:14px;">220.000đ</div>
+<div style="font-size:12px;text-decoration:line-through;color:gray;">320.000đ</div>
+</div>
+
+<div class="sale-card" style="background:white;border-radius:8px;padding:10px;width:120px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+<img src="https://via.placeholder.com/120" style="width:100%;height:80px;object-fit:cover;border-radius:6px;">
+<div>Cây thủy sinh</div>
+<div style="color:#ef4444;font-weight:bold;font-size:14px;">49.000đ</div>
+<div style="font-size:12px;text-decoration:line-through;color:gray;">80.000đ</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<main class="container main-content">
+        <aside class="sidebar">
+            <div class="sidebar-title">
+                <i class="fas fa-th-large"></i> Danh mục
+            </div>
+            <ul class="category-list">
+                  <li><a href="#"><i class="fas fa-fish"></i> Cá cảnh</a></li>
+                <li><a href="#"><i class="fas fa-box"></i> Hồ cá</a></li>
+                <li><a href="#"><i class="fas fa-filter"></i> Máy lọc nước</a></li>
+                <li><a href="#"><i class="fas fa-lightbulb"></i> Đèn thủy sinh</a></li>
+                <li><a href="#"><i class="fas fa-leaf"></i> Thức ăn</a></li>
+                <li><a href="#"><i class="fas fa-pills"></i> Thuốc</a></li>
+                <li><a href="#"><i class="fas fa-seedling"></i> Cây thủy sinh</a></li>
+                <li><a href="#"><i class="fas fa-boxes"></i> Combo hồ cá</a></li>
+                <li><a href="news-detail.html"><i class="fas fa-newspaper"></i> Tin tức</a></li>
+                <li><a href="#"><i class="fas fa-boxes"></i> Lịch sử mua hàng </a></li>
+            </ul>
+        </aside>
+
+<div class="order-area">
+
+<div class="order-title">Danh sách đơn hàng</div>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Order ID</th>
+<th>User ID</th>
+<th>Status</th>
+<th>Note</th>
+<th>Created At</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr th:each="order : ${orders}">
+<td th:text="${order.id}"></td>
+<td th:text="${order.orderId}"></td>
+<td th:text="${order.userId}"></td>
+<td th:text="${order.status}"></td>
+<td th:text="${order.note}"></td>
+<td th:text="${#temporals.format(order.createdAt,'dd/MM/yyyy HH:mm')}"></td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</main>
+
+
+<div class="sub-footer">
+<div class="container">
+<div>© 2026 NEXTGEN GUPPIES - Thiết bị cá cảnh cao cấp</div>
+<div>Hỗ trợ | Kết nối</div>
+</div>
+</div>
+
+
+<footer class="main-footer">
+    <div class="container">
+        <div class="footer-row">
+            <div>
+                <div class="footer-brand">NEXTGEN GUPPIES</div>
+                <div class="footer-desc">
+                    Chuyên cung cấp thiết bị & phụ kiện thủy sinh cao cấp.
+                </div>
+
+                <div class="footer-contact">
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Nguyễn Văn Linh, Q.7, TP.HCM</p>
+                    <p><i class="fas fa-phone"></i> 0909 123 456</p>
+                    <p><i class="fas fa-envelope"></i> contact@NEXTGENGUPPIES.vn</p>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Danh mục</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Hồ cá</a></li>
+                    <li><a href="#">Combo hồ cá</a></li>
+                    <li><a href="#">Cây thủy sinh</a></li>
+                    <li><a href="#">Máy lọc nước</a></li>
+                    <li><a href="#">Đèn thủy sinh</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Hỗ trợ</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Chính sách bảo hành</a></li>
+                    <li><a href="#">Đổi trả</a></li>
+                    <li><a href="#">Vận chuyển</a></li>
+                    <li><a href="#">Thanh toán</a></li>
+                    <li><a href="#">Liên hệ tư vấn</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Kết nối</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Zalo</a></li>
+                    <li><a href="#">TikTok</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>© 2026 NEXTGEN GUPPIES. All Rights Reserved.</div>
+            <div>Thiết kế bởi nhóm 10</div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

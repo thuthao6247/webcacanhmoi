@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách sản phẩm | Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #2e7d32;
+            --dark-green: #1b4332;
+            --border: #e5e7eb;
+            --bg-gray: #f4f6f8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI'; }
+        body { display: flex; background: var(--bg-gray); }
+
+        /* SIDEBAR */
+        .sidebar { width: 240px; background: var(--dark-green); color: white; padding: 20px; position: fixed; height: 100vh; }
+        .sidebar h2 { margin-bottom: 30px; font-size: 24px; text-align: center; }
+        .sidebar ul { list-style: none; }
+        .sidebar ul li a { display: flex; align-items: center; gap: 10px; color: white; text-decoration: none; padding: 12px; border-radius: 6px; }
+        .sidebar ul li a:hover, .active { background: rgba(255,255,255,0.1); }
+
+        /* MAIN */
+        .main { margin-left: 240px; width: calc(100% - 240px); }
+        .header { height: 70px; background: white; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 30px; }
+        .content { padding: 30px; }
+
+        /* TABLE */
+        .table-container { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background: #f8fafc; text-align: left; padding: 12px; border-bottom: 2px solid var(--border); }
+        td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        
+        .product-img { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; }
+        .status-badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+        .status-instock { background: #dcfce7; color: #166534; }
+        .status-outstock { background: #fee2e2; color: #991b1b; }
+
+        .btn-add { background: var(--primary-green); color: white; text-decoration: none; padding: 10px 15px; border-radius: 6px; font-size: 14px; }
+        .action-btns { display: flex; gap: 10px; }
+        .btn-edit { color: #2563eb; cursor: pointer; }
+        .btn-delete { color: #dc2626; cursor: pointer; border: none; background: none; }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>ADMIN</h2>
+    <ul>
+    <li><a href="Admin Dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+    <li><a href="admin-add-product.html"><i class="fas fa-box"></i> Quản lý sản phẩm</a></li>
+    <li><a href="admin-orders.html"><i class="fas fa-shopping-cart"></i> Đơn hàng</a></li>
+    <li><a href="admin-add-user.html"><i class="fas fa-users"></i> Khách hàng</a></li>
+    <li><a href="admin-add-voucher.html"><i class="fas fa-ticket"></i> Voucher</a></li>
+    <li><a href="admin-product-discount.html"><i class="fas fa-tags"></i> Giảm giá sản phẩm</a></li>
+    <li><a href="admin-statistics.html"><i class="fas fa-chart-bar"></i> Thống kê</a></li>
+</ul>
+</div>
+
+<div class="main">
+    <div class="header">
+        <h1>Quản lý sản phẩm</h1>
+        <a th:href="@{/admin/products/add}" class="btn-add"><i class="fas fa-plus"></i> Thêm mới</a>
+    </div>
+
+    <div class="content">
+       <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>id</th>
+                        <th>category_id</th>
+                        <th>promotion_id</th>
+                        <th>name</th>
+                        <th>price</th>
+                        <th>stock</th>
+                        <th>description</th>
+                        <th>status</th>
+                        <th>created_at</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="product : ${products}">
+                        <td th:text="${product.id}"></td>
+                        <td th:text="${product.categoryId}"></td>
+                        <td th:text="${product.promotionId != null ? product.promotionId : 'NULL'}"></td>
+                        <td th:text="${product.name}"></td>
+                        <td th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+                        <td th:text="${product.stock}"></td>
+                        <td th:text="${product.description}"></td>
+                        <td>
+                            <span th:if="${product.status == 1}" class="status-badge status-instock">Hoạt động</span>
+                            <span th:unless="${product.status == 1}" class="status-badge status-outstock">Đã ẩn</span>
+                        </td>
+                        <td th:text="${#temporals.format(product.createdAt, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                        <td>
+                            <div class="action-btns">
+                                <a th:href="@{'/admin/products/edit/' + ${product.id}}" class="btn-edit"><i class="fas fa-edit"></i> Edit</a>
+                                <button class="btn-delete"><i class="fas fa-minus-circle"></i> Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <tr th:if="${#lists.isEmpty(products)}">
+                        <td colspan="10" style="text-align: center; padding: 30px; color: #666;">
+                            Chưa có sản phẩm nào trong cơ sở dữ liệu.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
